@@ -5,6 +5,11 @@ test("Should convert *text* to <strong>text</strong>", () => {
 		.toBe("This is a <strong>test</strong> with <strong>some bold</strong> text in it");
 });
 
+it("Should leave *a*a* literal without consuming the next strong span", () => {
+	expect(markdown.toHTML("*a*a*")).toBe("*a*a*");
+	expect(markdown.toHTML("*a*a* *a*")).toBe("*a*a* <strong>a</strong>");
+});
+
 it("Should convert _text_ to <em>text</em>", () => {
 	expect(markdown.toHTML("This is a _test_ with _some italicized_ text in it"))
 		.toBe("This is a <em>test</em> with <em>some italicized</em> text in it");
