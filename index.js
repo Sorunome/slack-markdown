@@ -164,7 +164,10 @@ const rules = {
 		},
 	}),
 	strong: Object.assign({}, markdown.defaultRules.strong, {
-		match: markdown.inlineRegex(/^\*(\S(?:\\[\s\S]|[^\\])*?\S|\S)\*(?!\*)/),
+		match: (source, state, prevCapture) => {
+			if (!state.inline || /\w$/.test(prevCapture)) return null;
+			return /^\*(?!\s)((?:\\[\s\S]|[^\\*])*?(?:\\[\s\S]|[^\s\\*]))\*(?![\w*])/.exec(source);
+		},
 	}),
 	strike: Object.assign({}, markdown.defaultRules.del, {
 		match: markdown.inlineRegex(/^~(\S(?:\\[\s\S]|[^\\])*?\S|\S)~(?!~)/),
